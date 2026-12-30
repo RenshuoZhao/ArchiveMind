@@ -16,7 +16,9 @@ RUN pip install --no-cache-dir uv && uv sync --frozen --no-install-project --no-
 COPY src/ ./src/
 COPY archive_data/ ./archive_data/
 
-RUN mkdir -p /app/.local /app/.tiktoken_cache && python -m archive_domain.build_demo --output /app/archive_data/archive_demo.db
+RUN mkdir -p /app/.local /app/.tiktoken_cache \
+    && TIKTOKEN_CACHE_DIR=/app/.tiktoken_cache python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')" \
+    && python -m archive_domain.build_demo --output /app/archive_data/archive_demo.db
 
 EXPOSE 8080
 CMD ["python", "src/run_service.py"]

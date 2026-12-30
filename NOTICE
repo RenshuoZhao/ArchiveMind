@@ -1,0 +1,8 @@
+ArchiveMind — Third-Party Notices
+
+Portions of `agent-service-toolkit/` are adapted from:
+- JoshuaC215/agent-service-toolkit
+  Copyright (c) 2024 Joshua Carroll
+  Licensed under the MIT License (original license preserved at `agent-service-toolkit/LICENSE`).
+
+Bundled fonts under `agent-service-toolkit/workbench-ui/public/fonts/` retain their original license at `agent-service-toolkit/workbench-ui/public/fonts/LICENSE.txt`.

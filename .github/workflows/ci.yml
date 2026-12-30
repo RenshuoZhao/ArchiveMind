@@ -38,8 +38,10 @@ jobs:
       run:
         working-directory: agent-service-toolkit
     env:
+      PYTHONPATH: src
       USE_FAKE_MODEL: "true"
       OPENAI_API_KEY: "sk-fake-ci-key"
+      ARCHIVE_DB_PATH: archive_data/archive_demo.db
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,6 +57,9 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
+
+      - name: Populate tiktoken cl100k_base cache
+        run: TIKTOKEN_CACHE_DIR="$PWD/.tiktoken_cache" uv run python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"
 
       - name: Build demo SQLite archive
         run: uv run python -m archive_domain.build_demo --output archive_data/archive_demo.db

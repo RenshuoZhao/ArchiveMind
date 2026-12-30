@@ -35,7 +35,7 @@ cp .env.example .env
 uv sync
 
 # Build the SQLite teaching archive demo database
-uv run python -m archive_domain.build_demo --output archive_data/archive_demo.db
+PYTHONPATH=src uv run python -m archive_domain.build_demo --output archive_data/archive_demo.db
 
 # Start FastAPI Agent Service (default http://127.0.0.1:8080)
 uv run python src/run_service.py
