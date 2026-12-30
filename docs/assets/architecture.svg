@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="ArchiveMind System Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cardIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cardSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #F8FAFC; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #94A3B8; }
+    .section-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #38BDF8; text-transform: uppercase; }
+    .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #F8FAFC; }
+    .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #CBD5E1; }
+    .card-dim { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #94A3B8; }
+    .pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #E2E8F0; }
+    .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 600; fill: #CBD5E1; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="660" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="660" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="659" rx="16" fill="none" stroke="#334155" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="32" y="24" width="6" height="36" rx="3" fill="url(#accentCyan)"/>
+  <text x="50" y="42" class="title">ArchiveMind System Architecture</text>
+  <text x="50" y="59" class="subtitle">Model handles reasoning &amp; orchestration · Server owns bitemporal truth, zero-trust ACL, and ACID transactions</text>
+
+  <!-- Legend Pills (Top Right) -->
+  <rect x="780" y="30" width="118" height="24" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="839" y="46" text-anchor="middle" class="pill-text">Zero-Trust ACL</text>
+  <rect x="908" y="30" width="132" height="24" rx="12" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.55"/>
+  <text x="974" y="46" text-anchor="middle" class="pill-text">4-Stage Harness</text>
+  <rect x="1050" y="30" width="118" height="24" rx="12" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55"/>
+  <text x="1109" y="46" text-anchor="middle" class="pill-text">Bitemporal DB</text>
+
+  <!-- Column 1: Client Layer -->
+  <rect x="32" y="88" width="228" height="430" rx="12" fill="#0F172A" fill-opacity="0.55" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="48" y="112" class="section-tag">1. Presentation Layer</text>
+
+  <rect x="46" y="128" width="200" height="172" rx="10" fill="url(#cardBlue)" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="60" y="152" class="card-title">Browser Workbench</text>
+  <text x="60" y="170" class="card-dim">React 19 · TypeScript · Vite 6</text>
+  <line x1="60" y1="181" x2="232" y2="181" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="200" class="card-sub">• SSE Streaming Chat + Traces</text>
+  <text x="60" y="220" class="card-sub">• Name Disambiguation Flow</text>
+  <text x="60" y="240" class="card-sub">• Material &amp; Policy Review</text>
+  <text x="60" y="260" class="card-sub">• Human-in-the-Loop Confirm</text>
+  <text x="60" y="280" class="card-sub">• Access &amp; Write Audit Views</text>
+
+  <rect x="46" y="318" width="200" height="94" rx="10" fill="url(#cardSlate)" stroke="#475569"/>
+  <text x="60" y="342" class="card-title">A2A / MCP Consumers</text>
+  <text x="60" y="360" class="card-dim">JSON-RPC 2.0 · SSE Stream</text>
+  <text x="60" y="381" class="card-sub">• Per-session stdio isolation</text>
+  <text x="60" y="399" class="card-sub">• Streamable HTTP + HMAC</text>
+
+  <rect x="46" y="428" width="200" height="74" rx="10" fill="url(#cardSlate)" stroke="#475569"/>
+  <text x="60" y="451" class="card-title">Evaluation &amp; Benchmarks</text>
+  <text x="60" y="469" class="card-dim">RRSI · Anti-Overfit · Noise</text>
+  <text x="60" y="489" class="card-sub">• Hash-chained Audit &amp; Holdout</text>
+
+  <!-- Column 2: Python Agent Runtime -->
+  <rect x="304" y="88" width="496" height="430" rx="12" fill="#0F172A" fill-opacity="0.65" stroke="#312E81" stroke-width="1.4"/>
+  <text x="322" y="112" class="section-tag" style="fill:#818CF8;">2. Python Agent Service &amp; Harness (FastAPI + LangGraph · :8080)</text>
+
+  <!-- BFF Proxy -->
+  <rect x="320" y="128" width="464" height="58" rx="9" fill="url(#cardBlue)" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="336" y="151" class="card-title">Same-Origin BFF Proxy &amp; Session Guard</text>
+  <text x="336" y="170" class="card-dim">/workbench/business/* → Java · Cookie + CSRF Forward · Clarification Memory</text>
+
+  <!-- 4-Stage Harness -->
+  <rect x="320" y="200" width="464" height="106" rx="9" fill="url(#cardIndigo)" stroke="#818CF8" stroke-opacity="0.65"/>
+  <text x="336" y="223" class="card-title">4-Stage Agent Harness + Guardrails</text>
+  <!-- 4 stage boxes -->
+  <rect x="336" y="236" width="96" height="30" rx="6" fill="#1E293B" stroke="#818CF8"/>
+  <text x="384" y="255" text-anchor="middle" class="pill-text">1. Collect</text>
+  <line x1="432" y1="251" x2="450" y2="251" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="452" y="236" width="96" height="30" rx="6" fill="#1E293B" stroke="#818CF8"/>
+  <text x="500" y="255" text-anchor="middle" class="pill-text">2. Retrieve</text>
+  <line x1="548" y1="251" x2="566" y2="251" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="568" y="236" width="96" height="30" rx="6" fill="#1E293B" stroke="#818CF8"/>
+  <text x="616" y="255" text-anchor="middle" class="pill-text">3. Reason</text>
+  <line x1="664" y1="251" x2="682" y2="251" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="684" y="236" width="84" height="30" rx="6" fill="#1E293B" stroke="#34D399"/>
+  <text x="726" y="255" text-anchor="middle" class="pill-text">4. Validate</text>
+
+  <text x="336" y="291" class="card-dim">summary_trace Compression · Short-Circuit on 403 · 2-Round Anti-Injection Repair · Isolated PDF Parser</text>
+
+  <!-- ACL RAG & Tools row -->
+  <rect x="320" y="320" width="224" height="98" rx="9" fill="url(#cardSlate)" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="334" y="342" class="card-title">ACL-First Hybrid RAG</text>
+  <text x="334" y="361" class="card-sub">• Pre-filter role / domain / date</text>
+  <text x="334" y="379" class="card-sub">• BM25 + Bailian / ONNX + RRF</text>
+  <text x="334" y="397" class="card-sub">• Cross-Encoder · pgvector HNSW</text>
+
+  <rect x="560" y="320" width="224" height="98" rx="9" fill="url(#cardSlate)" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="574" y="342" class="card-title">24 Async Tools &amp; Dual MCP</text>
+  <text x="574" y="361" class="card-sub">• httpx.AsyncClient pool</text>
+  <text x="574" y="379" class="card-sub">• Read-only evidence gathering</text>
+  <text x="574" y="397" class="card-sub">• stdio / Streamable HTTP (:8082)</text>
+
+  <!-- Model Gateway -->
+  <rect x="320" y="432" width="464" height="70" rx="9" fill="url(#cardSlate)" stroke="#FBBF24" stroke-opacity="0.55"/>
+  <text x="336" y="455" class="card-title">Resilient Model Gateway</text>
+  <text x="336" y="474" class="card-sub">Concurrency / RPM Limiting · Jittered Retries · Circuit Breaker · Auto-Fallback</text>
+  <text x="336" y="492" class="card-dim">Primary: DeepSeek / OpenAI-Compatible  ⇄  Fallback: Local vLLM (Qwen3-8B)  →  Evidence-Only Degradation</text>
+
+  <!-- Column 3: System of Record (Java + MySQL) -->
+  <rect x="844" y="88" width="324" height="430" rx="12" fill="#0F172A" fill-opacity="0.6" stroke="#065F46" stroke-width="1.4"/>
+  <text x="862" y="112" class="section-tag" style="fill:#34D399;">3. Business System of Record</text>
+
+  <rect x="860" y="128" width="292" height="196" rx="10" fill="url(#cardEmerald)" stroke="#34D399" stroke-opacity="0.6"/>
+  <text x="876" y="152" class="card-title">Java Business Backend (:8081)</text>
+  <text x="876" y="170" class="card-dim">Spring Boot 3.5 · Spring Security 6 · JDK 21</text>
+  <line x1="876" y1="181" x2="1136" y2="181" stroke="#065F46" stroke-width="1"/>
+  <text x="876" y="201" class="card-sub">• Per-request RBAC &amp; Scope Re-auth</text>
+  <text x="876" y="221" class="card-sub">• auth_version Instant Revocation</text>
+  <text x="876" y="241" class="card-sub">• Fixed Lock Order (5 Tables / 8 Writes)</text>
+  <text x="876" y="261" class="card-sub">• Server-Authenticated Approver Identity</text>
+  <text x="876" y="281" class="card-sub">• Mandatory Access &amp; Write Audit (503 Fail-Closed)</text>
+  <text x="876" y="301" class="card-sub">• Human Confirmation Required for Writes</text>
+
+  <rect x="860" y="346" width="292" height="156" rx="10" fill="url(#cardSlate)" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="876" y="370" class="card-title">MySQL 8.3 (20 Tables · 14 Migrations)</text>
+  <text x="876" y="388" class="card-dim">Bitemporal Truth &amp; Immutable Audit</text>
+  <line x1="876" y1="399" x2="1136" y2="399" stroke="#334155" stroke-width="1"/>
+  <text x="876" y="419" class="card-sub">• employment_fact_version [valid_from, valid_to)</text>
+  <text x="876" y="439" class="card-sub">• transfer_request · archive_change_*</text>
+  <text x="876" y="459" class="card-sub">• material_task · evidence · revisions</text>
+  <text x="876" y="479" class="card-sub">• app_user · reviewer_scope · *_audit</text>
+
+  <!-- Bottom Row: Infrastructure & Observability -->
+  <rect x="32" y="542" width="1136" height="92" rx="12" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-width="1.2"/>
+  <text x="48" y="564" class="section-tag" style="fill:#94A3B8;">4. Runtime Storage, Distributed Coordination &amp; Observability</text>
+
+  <rect x="48" y="576" width="350" height="44" rx="8" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="64" y="595" class="card-title" style="font-size:12.5px;">PostgreSQL 16 + pgvector (HNSW)</text>
+  <text x="64" y="611" class="card-dim">SKIP LOCKED Task/A2A Ledger · Lease Heartbeat · Vector Store</text>
+
+  <rect x="416" y="576" width="350" height="44" rx="8" fill="#1E293B" stroke="#F87171" stroke-opacity="0.45"/>
+  <text x="432" y="595" class="card-title" style="font-size:12.5px;">Redis 7</text>
+  <text x="432" y="611" class="card-dim">Distributed Sessions · NX/PX Locks + Lua CAS · Shared Breaker</text>
+
+  <rect x="784" y="576" width="368" height="44" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="800" y="595" class="card-title" style="font-size:12.5px;">Jaeger + OpenTelemetry (:16686 / :4318)</text>
+  <text x="800" y="611" class="card-dim">End-to-End Trace Propagation · Node Latency &amp; Tool Telemetry</text>
+
+  <!-- Arrows -->
+  <!-- Workbench -> Python BFF -->
+  <line x1="246" y1="158" x2="318" y2="158" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="282" y="149" text-anchor="middle" class="edge-label">Cookie/CSRF</text>
+  <!-- A2A/MCP -> Python -->
+  <line x1="246" y1="365" x2="318" y2="365" stroke="#818CF8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Python BFF -> Java -->
+  <line x1="784" y1="158" x2="858" y2="158" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="821" y="148" text-anchor="middle" class="edge-label">BFF Proxy</text>
+
+  <!-- Python Tools -> Java -->
+  <line x1="784" y1="368" x2="858" y2="270" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <text x="822" y="346" text-anchor="middle" class="edge-label">Re-auth</text>
+  <text x="822" y="359" text-anchor="middle" class="edge-label">Read Tools</text>
+
+  <!-- Java -> MySQL -->
+  <line x1="1006" y1="324" x2="1006" y2="344" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Python -> Bottom Infra -->
+  <line x1="420" y1="518" x2="260" y2="574" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowIndigo)"/>
+  <line x1="552" y1="518" x2="552" y2="574" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <line x1="684" y1="518" x2="880" y2="574" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowCyan)"/>
+</svg>

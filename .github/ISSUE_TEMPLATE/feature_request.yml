@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new capability, evaluation benchmark, or architecture improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Motivation
+      description: What real workflow or engineering challenge does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Outline the proposed API, guardrail, or benchmark approach.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & Consistency Considerations
+      description: Does this affect ACL boundaries, bitemporal intervals, or audit logging?
+    validations:
+      required: false

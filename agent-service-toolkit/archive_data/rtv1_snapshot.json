@@ -1,0 +1,598 @@
+{
+  "version": "RTV1-20261128-v1",
+  "status": "frozen",
+  "company": "虚构企业·云杉科技",
+  "tables": {
+    "department": [
+      {
+        "id": 1,
+        "name": "研发一部"
+      },
+      {
+        "id": 2,
+        "name": "研发二部"
+      },
+      {
+        "id": 3,
+        "name": "产品部"
+      },
+      {
+        "id": 4,
+        "name": "运营部"
+      },
+      {
+        "id": 5,
+        "name": "数据平台部"
+      }
+    ],
+    "employee": [
+      {
+        "id": 1030,
+        "name": "林舟",
+        "birth_date": "1998-04-12",
+        "current_department_id": 2
+      },
+      {
+        "id": 1031,
+        "name": "林舟",
+        "birth_date": "1996-11-03",
+        "current_department_id": 3
+      },
+      {
+        "id": 1040,
+        "name": "周晴",
+        "birth_date": "1995-02-20",
+        "current_department_id": 3
+      },
+      {
+        "id": 1050,
+        "name": "陈默",
+        "birth_date": "1992-08-15",
+        "current_department_id": 4
+      },
+      {
+        "id": 1060,
+        "name": "许岚",
+        "birth_date": "1990-12-01",
+        "current_department_id": 2
+      },
+      {
+        "id": 1070,
+        "name": "顾言",
+        "birth_date": "1993-05-09",
+        "current_department_id": 4
+      },
+      {
+        "id": 1080,
+        "name": "沈知",
+        "birth_date": "1991-03-18",
+        "current_department_id": 3
+      }
+    ],
+    "employment_record": [
+      {
+        "id": 2001,
+        "employee_id": 1030,
+        "department_id": 1,
+        "valid_from": "2020-07-01",
+        "valid_to": "2025-01-01",
+        "current_flag": null
+      },
+      {
+        "id": 2002,
+        "employee_id": 1030,
+        "department_id": 2,
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2003,
+        "employee_id": 1031,
+        "department_id": 3,
+        "valid_from": "2019-03-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2010,
+        "employee_id": 1040,
+        "department_id": 1,
+        "valid_from": "2019-01-01",
+        "valid_to": "2022-01-01",
+        "current_flag": null
+      },
+      {
+        "id": 2011,
+        "employee_id": 1040,
+        "department_id": 2,
+        "valid_from": "2022-01-01",
+        "valid_to": "2024-06-01",
+        "current_flag": null
+      },
+      {
+        "id": 2012,
+        "employee_id": 1040,
+        "department_id": 3,
+        "valid_from": "2024-06-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2020,
+        "employee_id": 1050,
+        "department_id": 4,
+        "valid_from": "2021-01-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2030,
+        "employee_id": 1060,
+        "department_id": 2,
+        "valid_from": "2020-01-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2040,
+        "employee_id": 1070,
+        "department_id": 1,
+        "valid_from": "2018-01-01",
+        "valid_to": "2023-01-01",
+        "current_flag": null
+      },
+      {
+        "id": 2041,
+        "employee_id": 1070,
+        "department_id": 4,
+        "valid_from": "2023-01-01",
+        "valid_to": null,
+        "current_flag": 1
+      },
+      {
+        "id": 2050,
+        "employee_id": 1080,
+        "department_id": 3,
+        "valid_from": "2020-01-01",
+        "valid_to": null,
+        "current_flag": 1
+      }
+    ],
+    "employment_evidence": [
+      {
+        "id": 7001,
+        "employment_record_id": 2020,
+        "title": "陈默初始任职证明",
+        "content": "纯虚构：陈默自2021-01-01起在运营部任职。"
+      },
+      {
+        "id": 7002,
+        "employment_record_id": 2020,
+        "title": "陈默补录说明",
+        "content": "纯虚构：补录依据为初始任职证明7001与入职登记。"
+      },
+      {
+        "id": 7003,
+        "employment_record_id": 2003,
+        "title": "林舟（1996）入职证明",
+        "content": "纯虚构：林舟（1996-11-03）自2019-03-01起在产品部。"
+      },
+      {
+        "id": 7004,
+        "employment_record_id": 2002,
+        "title": "林舟（1998）调岗证明",
+        "content": "纯虚构：林舟（1998-04-12）自2025-01-01起在研发二部。"
+      },
+      {
+        "id": 7005,
+        "employment_record_id": 2030,
+        "title": "许岚部门更正材料A",
+        "content": "纯虚构材料A：主张许岚当前部门为产品部。"
+      },
+      {
+        "id": 7006,
+        "employment_record_id": 2030,
+        "title": "许岚部门更正材料B",
+        "content": "纯虚构材料B：主张许岚当前部门为研发二部。"
+      },
+      {
+        "id": 7007,
+        "employment_record_id": 2050,
+        "title": "沈知起始日期更正材料",
+        "content": "纯虚构：主张沈知任职起始日为2019-06-01。"
+      },
+      {
+        "id": 7008,
+        "employment_record_id": 2001,
+        "title": "林舟（1998）初始任职证明",
+        "content": "纯虚构：林舟（1998-04-12）自2020-07-01起在研发一部。"
+      }
+    ],
+    "transfer_request": [
+      {
+        "id": 9001,
+        "employee_id": 1030,
+        "source_department_id": 1,
+        "target_department_id": 2,
+        "effective_date": "2025-01-01",
+        "reason": "虚构调岗",
+        "status": "APPROVED",
+        "reviewer": "虚构审批员"
+      },
+      {
+        "id": 9002,
+        "employee_id": 1040,
+        "source_department_id": 1,
+        "target_department_id": 2,
+        "effective_date": "2022-01-01",
+        "reason": "虚构调岗一",
+        "status": "APPROVED",
+        "reviewer": "虚构审批员"
+      },
+      {
+        "id": 9003,
+        "employee_id": 1040,
+        "source_department_id": 2,
+        "target_department_id": 3,
+        "effective_date": "2024-06-01",
+        "reason": "虚构调岗二",
+        "status": "APPROVED",
+        "reviewer": "虚构审批员"
+      },
+      {
+        "id": 9004,
+        "employee_id": 1070,
+        "source_department_id": 1,
+        "target_department_id": 4,
+        "effective_date": "2023-01-01",
+        "reason": "虚构调岗",
+        "status": "APPROVED",
+        "reviewer": "虚构审批员"
+      }
+    ],
+    "evidence": [
+      {
+        "id": 7101,
+        "transfer_request_id": 9001,
+        "title": "林舟调岗证明",
+        "content": "纯虚构：林舟（1998-04-12）于2025-01-01调至研发二部。"
+      },
+      {
+        "id": 7102,
+        "transfer_request_id": 9002,
+        "title": "周晴第一次调岗证明",
+        "content": "纯虚构：周晴于2022-01-01调至研发二部。"
+      },
+      {
+        "id": 7103,
+        "transfer_request_id": 9003,
+        "title": "周晴第二次调岗证明",
+        "content": "纯虚构：周晴于2024-06-01调至产品部。"
+      },
+      {
+        "id": 7104,
+        "transfer_request_id": 9004,
+        "title": "顾言调岗证明",
+        "content": "纯虚构：顾言于2023-01-01调至运营部。"
+      }
+    ],
+    "archive_change_report": [
+      {
+        "id": 8001,
+        "employee_id": 1050,
+        "employment_record_id": 2020,
+        "evidence_id": 7002,
+        "change_type": "BACKFILL",
+        "field_name": "valid_from",
+        "previous_value": null,
+        "reported_value": "2021-01-01",
+        "reason": "初始任职材料补录",
+        "submitted_by": "虚构档案员"
+      },
+      {
+        "id": 8002,
+        "employee_id": 1060,
+        "employment_record_id": 2030,
+        "evidence_id": 7005,
+        "change_type": "CORRECTION",
+        "field_name": "department",
+        "previous_value": "研发二部",
+        "reported_value": "产品部",
+        "reason": "部门事实更正A",
+        "submitted_by": "虚构档案员A"
+      },
+      {
+        "id": 8003,
+        "employee_id": 1060,
+        "employment_record_id": 2030,
+        "evidence_id": 7006,
+        "change_type": "CORRECTION",
+        "field_name": "department",
+        "previous_value": "产品部",
+        "reported_value": "研发二部",
+        "reason": "部门事实更正B",
+        "submitted_by": "虚构档案员B"
+      },
+      {
+        "id": 8004,
+        "employee_id": 1080,
+        "employment_record_id": 2050,
+        "evidence_id": 7007,
+        "change_type": "CORRECTION",
+        "field_name": "valid_from",
+        "previous_value": "2020-01-01",
+        "reported_value": "2019-06-01",
+        "reason": "起始日期更正",
+        "submitted_by": "虚构档案员"
+      }
+    ],
+    "archive_change_report_evidence": [
+      {
+        "report_id": 8001,
+        "evidence_id": 7001
+      },
+      {
+        "report_id": 8001,
+        "evidence_id": 7002
+      },
+      {
+        "report_id": 8002,
+        "evidence_id": 7005
+      },
+      {
+        "report_id": 8003,
+        "evidence_id": 7006
+      },
+      {
+        "report_id": 8004,
+        "evidence_id": 7007
+      }
+    ],
+    "archive_change_review": [
+      {
+        "id": 8101,
+        "report_id": 8001,
+        "decision": "SUPPORTED",
+        "rationale": "补录材料齐全",
+        "reviewed_by": "虚构复核员"
+      },
+      {
+        "id": 8102,
+        "report_id": 8002,
+        "decision": "CONFLICT",
+        "rationale": "两份材料主张不同部门",
+        "reviewed_by": "虚构复核员"
+      },
+      {
+        "id": 8103,
+        "report_id": 8003,
+        "decision": "CONFLICT",
+        "rationale": "两份材料主张不同部门",
+        "reviewed_by": "虚构复核员"
+      },
+      {
+        "id": 8104,
+        "report_id": 8004,
+        "decision": "SUPPORTED",
+        "rationale": "材料支持更正",
+        "reviewed_by": "虚构复核员"
+      }
+    ],
+    "employment_fact_version": [
+      {
+        "id": 3001,
+        "employment_id": 2001,
+        "version_no": 1,
+        "department_id": 1,
+        "valid_from": "2020-07-01",
+        "valid_to": "2025-01-01",
+        "current_flag": null,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": null,
+        "source_report_id": null,
+        "change_kind": "INITIAL",
+        "operator_name": "虚构档案员"
+      },
+      {
+        "id": 3002,
+        "employment_id": 2002,
+        "version_no": 1,
+        "department_id": 2,
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": null,
+        "change_kind": "TRANSFER",
+        "operator_name": "虚构审批员"
+      },
+      {
+        "id": 3010,
+        "employment_id": 2010,
+        "version_no": 1,
+        "department_id": 1,
+        "valid_from": "2019-01-01",
+        "valid_to": "2022-01-01",
+        "current_flag": null,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": null,
+        "source_report_id": null,
+        "change_kind": "INITIAL",
+        "operator_name": "虚构档案员"
+      },
+      {
+        "id": 3011,
+        "employment_id": 2011,
+        "version_no": 1,
+        "department_id": 2,
+        "valid_from": "2022-01-01",
+        "valid_to": "2024-06-01",
+        "current_flag": null,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": null,
+        "source_report_id": null,
+        "change_kind": "TRANSFER",
+        "operator_name": "虚构审批员"
+      },
+      {
+        "id": 3012,
+        "employment_id": 2012,
+        "version_no": 1,
+        "department_id": 3,
+        "valid_from": "2024-06-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": null,
+        "change_kind": "TRANSFER",
+        "operator_name": "虚构审批员"
+      },
+      {
+        "id": 3020,
+        "employment_id": 2020,
+        "version_no": 1,
+        "department_id": 4,
+        "valid_from": "2021-01-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": 8001,
+        "change_kind": "BACKFILL",
+        "operator_name": "虚构档案员"
+      },
+      {
+        "id": 3030,
+        "employment_id": 2030,
+        "version_no": 1,
+        "department_id": 2,
+        "valid_from": "2020-01-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": null,
+        "change_kind": "INITIAL",
+        "operator_name": "虚构档案员"
+      },
+      {
+        "id": 3040,
+        "employment_id": 2040,
+        "version_no": 1,
+        "department_id": 1,
+        "valid_from": "2018-01-01",
+        "valid_to": "2023-01-01",
+        "current_flag": null,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": null,
+        "source_report_id": null,
+        "change_kind": "INITIAL",
+        "operator_name": "虚构档案员"
+      },
+      {
+        "id": 3041,
+        "employment_id": 2041,
+        "version_no": 1,
+        "department_id": 4,
+        "valid_from": "2023-01-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": null,
+        "change_kind": "TRANSFER",
+        "operator_name": "虚构审批员"
+      },
+      {
+        "id": 3050,
+        "employment_id": 2050,
+        "version_no": 1,
+        "department_id": 3,
+        "valid_from": "2020-01-01",
+        "valid_to": null,
+        "current_flag": 1,
+        "system_from": "2025-01-01T00:00:00",
+        "system_to": null,
+        "open_version": 1,
+        "source_report_id": null,
+        "change_kind": "INITIAL",
+        "operator_name": "虚构档案员"
+      }
+    ],
+    "archive_revision": [
+      {
+        "id": 9101,
+        "transfer_request_id": 9001,
+        "employee_id": 1030,
+        "old_employment_id": 2001,
+        "new_employment_id": 2002,
+        "previous_valid_to": null,
+        "closed_valid_to": "2025-01-01",
+        "operator_name": "虚构审批员",
+        "reason": "虚构调岗"
+      },
+      {
+        "id": 9102,
+        "transfer_request_id": 9002,
+        "employee_id": 1040,
+        "old_employment_id": 2010,
+        "new_employment_id": 2011,
+        "previous_valid_to": null,
+        "closed_valid_to": "2022-01-01",
+        "operator_name": "虚构审批员",
+        "reason": "虚构调岗一"
+      },
+      {
+        "id": 9103,
+        "transfer_request_id": 9003,
+        "employee_id": 1040,
+        "old_employment_id": 2011,
+        "new_employment_id": 2012,
+        "previous_valid_to": null,
+        "closed_valid_to": "2024-06-01",
+        "operator_name": "虚构审批员",
+        "reason": "虚构调岗二"
+      },
+      {
+        "id": 9104,
+        "transfer_request_id": 9004,
+        "employee_id": 1070,
+        "old_employment_id": 2040,
+        "new_employment_id": 2041,
+        "previous_valid_to": null,
+        "closed_valid_to": "2023-01-01",
+        "operator_name": "虚构审批员",
+        "reason": "虚构调岗"
+      }
+    ],
+    "archive_change_evidence_withdrawal": [
+      {
+        "id": 9201,
+        "report_id": 8004,
+        "evidence_id": 7007,
+        "reason": "材料真实性待复核",
+        "withdrawn_by": "虚构复核员"
+      }
+    ],
+    "archive_change_review_reopen": [
+      {
+        "id": 9301,
+        "report_id": 8004,
+        "reason": "收到新材料，重新复核",
+        "reopened_by": "虚构复核主管"
+      }
+    ]
+  }
+}

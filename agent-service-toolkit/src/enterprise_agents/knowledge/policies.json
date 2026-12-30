@@ -1,0 +1,6 @@
+[
+  {"id":"POL-TRANSFER-1","version":"1","title":"异动办理与来源核验制度（模拟）","valid_from":"2020-01-01","valid_to":null,"roles":["HR","ADMIN"],"domains":["material_review"],"content":"调岗办理前必须确认员工唯一身份、原任职部门、目标部门和业务生效日期。材料缺项或档案冲突时暂停提交，由人事补充并重新核验。材料关联只说明来源关系，不自动证明内容真实。"},
+  {"id":"POL-ACCESS-1","version":"1","title":"调岗权限交接制度（模拟）","valid_from":"2020-01-01","valid_to":"2025-01-01","roles":["HR","ADMIN"],"domains":["access_handover"],"content":"经批准的人员调岗应核查原部门权限并形成交接记录。目标部门权限需单独申请。"},
+  {"id":"POL-ACCESS-2","version":"2","title":"调岗权限交接制度（模拟）","valid_from":"2025-01-01","valid_to":null,"roles":["HR","ADMIN"],"domains":["access_handover"],"content":"只有已批准且与当前任职一致的调岗才能办理权限交接。人工确认后撤销模拟系统中的原部门访问权，建立目标部门交接工单；不得自动授予目标部门访问权。重试不得产生重复撤权记录或重复工单。"},
+  {"id":"POL-AUDIT-1","version":"1","title":"档案审计分析制度（模拟）","valid_from":"2020-01-01","valid_to":null,"roles":["ADMIN"],"domains":["audit_analysis"],"content":"档案核查应区分业务有效区间与系统记录时间。材料缺失、任职区间重叠和拒绝访问次数仅为待核查线索。抽样审计报告必须注明样本上限和统计范围，不能据此判定个人恶意或违法。"}
+]

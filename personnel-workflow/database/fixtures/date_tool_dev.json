@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "split": "development",
+  "fixture": "一次性隔离数据库 test_employee1，2024-01-01 从 test dept a 调往 test dept b；均为虚构数据。",
+  "cases": [
+    {"id":"DT01", "question":"员工编号1在2023年5月1日属于哪个部门？请查询后回答。", "employee_id":1, "expected_date":"2023-05-01", "expected_department":"test dept a"},
+    {"id":"DT02", "question":"员工编号1在2025年5月1日属于哪个部门？请查询后回答。", "employee_id":1, "expected_date":"2025-05-01", "expected_department":"test dept b"},
+    {"id":"DT03", "question":"员工编号1在2023年12月31日属于哪个部门？请查询后回答。", "employee_id":1, "expected_date":"2023-12-31", "expected_department":"test dept a"},
+    {"id":"DT04", "question":"员工编号1在2024年1月1日属于哪个部门？请查询后回答。", "employee_id":1, "expected_date":"2024-01-01", "expected_department":"test dept b"},
+    {"id":"DT05", "question":"员工编号1在2019年1月1日属于哪个部门？请查询后回答。", "employee_id":1, "expected_date":"2019-01-01", "expected_department":null}
+  ]
+}

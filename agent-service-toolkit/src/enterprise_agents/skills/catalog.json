@@ -1,0 +1,38 @@
+[
+  {
+    "id": "material_review",
+    "label": "材料与制度审查",
+    "version": "1.0.0",
+    "tools": ["material", "review-report"],
+    "roles": ["ADMIN", "HR"],
+    "risk": "read_only",
+    "applies_to": ["已创建且已填写草案的材料任务", "需要核对必填项、原部门、目标部门、任职区间、生效日与待审申请"],
+    "not_applies_to": ["判断材料是否真实或是否具备法律效力", "解释制度条文或替代人工核查结论", "身份未唯一确认的材料"],
+    "inputs": ["材料编号", "已授权的业务会话", "规则侧 review-report"],
+    "outputs": ["readiness 与 findings 的结构化复述", "逐条引用原文的依据", "不构成核查结论的说明"]
+  },
+  {
+    "id": "access_handover",
+    "label": "调岗权限与交接",
+    "version": "1.0.0",
+    "tools": ["transfer", "employee", "simulated-access"],
+    "roles": ["ADMIN", "HR"],
+    "risk": "human_confirmed_simulation",
+    "applies_to": ["已批准的调岗申请", "需要解释撤权与交接计划的场景"],
+    "not_applies_to": ["未批准或已撤销的调岗申请", "真实企业 IAM 的任何操作", "为目标部门自动授予访问权"],
+    "inputs": ["调岗申请编号", "员工当前部门", "模拟权限版本"],
+    "outputs": ["撤权与交接动作清单", "simulation_only 标记", "target_access_granted 恒为 false"]
+  },
+  {
+    "id": "audit_analysis",
+    "label": "档案审计分析",
+    "version": "1.0.0",
+    "tools": ["employment-history", "employment-evidence", "access-audit"],
+    "roles": ["ADMIN"],
+    "risk": "read_only",
+    "applies_to": ["员工任职记录与材料的完整性分析", "给定样本内的访问日志统计"],
+    "not_applies_to": ["认定违规或作出处分", "推断全量或月度统计", "判断访问行为是否合法"],
+    "inputs": ["员工编号", "分析基准日 as_of"],
+    "outputs": ["记录数、缺来源记录、区间重叠等只读指标", "样本范围与上限说明", "阻断项列表"]
+  }
+]

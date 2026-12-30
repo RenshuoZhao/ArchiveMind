@@ -1,0 +1,22 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV UV_PROJECT_ENVIRONMENT="/usr/local/"
+ENV UV_COMPILE_BYTECODE=1
+ENV PYTHONPATH="/app/src"
+ENV ARCHIVE_DB_PATH="/app/archive_data/archive_demo.db"
+ENV ENTERPRISE_LEDGER_PATH="/app/.local/enterprise-ledger.sqlite3"
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml uv.lock ./
+RUN pip install --no-cache-dir uv && uv sync --frozen --no-install-project --no-dev
+
+COPY src/ ./src/
+COPY archive_data/ ./archive_data/
+
+RUN mkdir -p /app/.local /app/.tiktoken_cache && python -m archive_domain.build_demo --output /app/archive_data/archive_demo.db
+
+EXPOSE 8080
+CMD ["python", "src/run_service.py"]

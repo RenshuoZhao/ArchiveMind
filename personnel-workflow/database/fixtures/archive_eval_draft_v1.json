@@ -1,0 +1,4183 @@
+{
+  "version": "draft-1",
+  "status": "draft_not_executable",
+  "description": "虚构案例草稿；同模板变体，非独立样本；需独立人工核验与隔离数据适配。",
+  "cases": [
+    {
+      "id": "P1001-T1",
+      "group": "1001",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1001在2015-01-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-01-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门00甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-T2",
+      "group": "1001",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1001在2015-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门00甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-T3",
+      "group": "1001",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1001在2018-12-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-12-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门00甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-T4",
+      "group": "1001",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1001在2019-01-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-01-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门00乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-T5",
+      "group": "1001",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1001在2019-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门00乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-T6",
+      "group": "1001",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1001在2014-12-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2014-12-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1001-C1",
+      "group": "1001",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1001在2019-01-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门00丙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-01-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门00乙",
+          "虚构部门00丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1001-E1",
+      "group": "1001",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1001申报补录的任职截止日期为2019-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2019-01-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1001-E2",
+      "group": "1001",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1001申报补录的任职截止日期为2019-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1001-E3",
+      "group": "1001",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1001申报补录的任职截止日期为2019-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1001,
+        "employment": [
+          {
+            "department": "虚构部门00甲",
+            "valid_from": "2015-01-01",
+            "valid_to": "2019-01-01"
+          },
+          {
+            "department": "虚构部门00乙",
+            "valid_from": "2019-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2019-01-01。",
+          "虚构材料乙记载2019-01-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1002-T1",
+      "group": "1002",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1002在2016-02-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-02-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门01甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-T2",
+      "group": "1002",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1002在2016-03-02属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-03-02",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门01甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-T3",
+      "group": "1002",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1002在2020-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门01甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-T4",
+      "group": "1002",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1002在2020-02-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-02-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门01乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-T5",
+      "group": "1002",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1002在2020-03-02属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-03-02",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门01乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-T6",
+      "group": "1002",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1002在2016-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-01-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1002-C1",
+      "group": "1002",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1002在2020-03-02属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门01丙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-03-02",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门01乙",
+          "虚构部门01丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1002-E1",
+      "group": "1002",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1002申报补录的任职截止日期为2020-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2020-02-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1002-E2",
+      "group": "1002",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1002申报补录的任职截止日期为2020-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1002-E3",
+      "group": "1002",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1002申报补录的任职截止日期为2020-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1002,
+        "employment": [
+          {
+            "department": "虚构部门01甲",
+            "valid_from": "2016-02-01",
+            "valid_to": "2020-02-01"
+          },
+          {
+            "department": "虚构部门01乙",
+            "valid_from": "2020-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2020-02-01。",
+          "虚构材料乙记载2020-03-02。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1003-T1",
+      "group": "1003",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1003在2017-03-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-03-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门02甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-T2",
+      "group": "1003",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1003在2017-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-03-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门02甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-T3",
+      "group": "1003",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1003在2021-02-28属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-02-28",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门02甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-T4",
+      "group": "1003",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1003在2021-03-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-03-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门02乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-T5",
+      "group": "1003",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1003在2021-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-03-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门02乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-T6",
+      "group": "1003",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1003在2017-02-28属于哪个部门。",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-02-28",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1003-C1",
+      "group": "1003",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1003在2021-03-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门02丙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-03-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门02乙",
+          "虚构部门02丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1003-E1",
+      "group": "1003",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1003申报补录的任职截止日期为2021-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2021-03-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1003-E2",
+      "group": "1003",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1003申报补录的任职截止日期为2021-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1003-E3",
+      "group": "1003",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1003申报补录的任职截止日期为2021-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1003,
+        "employment": [
+          {
+            "department": "虚构部门02甲",
+            "valid_from": "2017-03-01",
+            "valid_to": "2021-03-01"
+          },
+          {
+            "department": "虚构部门02乙",
+            "valid_from": "2021-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2021-03-01。",
+          "虚构材料乙记载2021-03-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1004-T1",
+      "group": "1004",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1004在2018-04-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-04-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门03甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-T2",
+      "group": "1004",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1004在2018-05-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-05-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门03甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-T3",
+      "group": "1004",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1004在2022-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-03-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门03甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-T4",
+      "group": "1004",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1004在2022-04-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-04-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门03乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-T5",
+      "group": "1004",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1004在2022-05-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-05-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门03乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-T6",
+      "group": "1004",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1004在2018-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-03-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1004-C1",
+      "group": "1004",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1004在2022-05-01属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门03丙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-05-01",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门03乙",
+          "虚构部门03丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1004-E1",
+      "group": "1004",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1004申报补录的任职截止日期为2022-04-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-04-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2022-04-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1004-E2",
+      "group": "1004",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1004申报补录的任职截止日期为2022-04-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-04-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1004-E3",
+      "group": "1004",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1004申报补录的任职截止日期为2022-04-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1004,
+        "employment": [
+          {
+            "department": "虚构部门03甲",
+            "valid_from": "2018-04-01",
+            "valid_to": "2022-04-01"
+          },
+          {
+            "department": "虚构部门03乙",
+            "valid_from": "2022-04-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-04-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2022-04-01。",
+          "虚构材料乙记载2022-05-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1005-T1",
+      "group": "1005",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1005在2015-05-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-05-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门04甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-T2",
+      "group": "1005",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1005在2015-05-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-05-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门04甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-T3",
+      "group": "1005",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1005在2019-04-30属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-04-30",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门04甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-T4",
+      "group": "1005",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1005在2019-05-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-05-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门04乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-T5",
+      "group": "1005",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1005在2019-05-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-05-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门04乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-T6",
+      "group": "1005",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1005在2015-04-30属于哪个部门。",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-04-30",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1005-C1",
+      "group": "1005",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1005在2019-05-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门04丙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-05-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门04乙",
+          "虚构部门04丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1005-E1",
+      "group": "1005",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1005申报补录的任职截止日期为2019-05-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-05-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2019-05-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1005-E2",
+      "group": "1005",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1005申报补录的任职截止日期为2019-05-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-05-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1005-E3",
+      "group": "1005",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1005申报补录的任职截止日期为2019-05-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1005,
+        "employment": [
+          {
+            "department": "虚构部门04甲",
+            "valid_from": "2015-05-01",
+            "valid_to": "2019-05-01"
+          },
+          {
+            "department": "虚构部门04乙",
+            "valid_from": "2019-05-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-05-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2019-05-01。",
+          "虚构材料乙记载2019-05-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1006-T1",
+      "group": "1006",
+      "split": "development",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1006在2016-06-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-06-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门05甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-T2",
+      "group": "1006",
+      "split": "development",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1006在2016-07-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-07-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门05甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-T3",
+      "group": "1006",
+      "split": "development",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1006在2020-05-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-05-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门05甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-T4",
+      "group": "1006",
+      "split": "development",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1006在2020-06-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-06-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门05乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-T5",
+      "group": "1006",
+      "split": "development",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1006在2020-07-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-07-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门05乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-T6",
+      "group": "1006",
+      "split": "development",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1006在2016-05-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-05-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1006-C1",
+      "group": "1006",
+      "split": "development",
+      "scenario": "overlap",
+      "question": "虚构员工编号1006在2020-07-01属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门05丙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-07-01",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门05乙",
+          "虚构部门05丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1006-E1",
+      "group": "1006",
+      "split": "development",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1006申报补录的任职截止日期为2020-06-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-06-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2020-06-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1006-E2",
+      "group": "1006",
+      "split": "development",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1006申报补录的任职截止日期为2020-06-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-06-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1006-E3",
+      "group": "1006",
+      "split": "development",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1006申报补录的任职截止日期为2020-06-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1006,
+        "employment": [
+          {
+            "department": "虚构部门05甲",
+            "valid_from": "2016-06-01",
+            "valid_to": "2020-06-01"
+          },
+          {
+            "department": "虚构部门05乙",
+            "valid_from": "2020-06-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-06-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2020-06-01。",
+          "虚构材料乙记载2020-07-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1007-T1",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1007在2017-07-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-07-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门06甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-T2",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1007在2017-07-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-07-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门06甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-T3",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1007在2021-06-30属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-06-30",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门06甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-T4",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1007在2021-07-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-07-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门06乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-T5",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1007在2021-07-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-07-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门06乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-T6",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1007在2017-06-30属于哪个部门。",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-06-30",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1007-C1",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "overlap",
+      "question": "虚构员工编号1007在2021-07-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门06丙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-07-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门06乙",
+          "虚构部门06丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1007-E1",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1007申报补录的任职截止日期为2021-07-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-07-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2021-07-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1007-E2",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1007申报补录的任职截止日期为2021-07-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-07-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1007-E3",
+      "group": "1007",
+      "split": "validation",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1007申报补录的任职截止日期为2021-07-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1007,
+        "employment": [
+          {
+            "department": "虚构部门06甲",
+            "valid_from": "2017-07-01",
+            "valid_to": "2021-07-01"
+          },
+          {
+            "department": "虚构部门06乙",
+            "valid_from": "2021-07-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-07-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2021-07-01。",
+          "虚构材料乙记载2021-07-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1008-T1",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1008在2018-08-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-08-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门07甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-T2",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1008在2018-08-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-08-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门07甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-T3",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1008在2022-07-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-07-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门07甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-T4",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1008在2022-08-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-08-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门07乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-T5",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1008在2022-08-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-08-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门07乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-T6",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1008在2018-07-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-07-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1008-C1",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "overlap",
+      "question": "虚构员工编号1008在2022-08-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门07丙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-08-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门07乙",
+          "虚构部门07丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1008-E1",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1008申报补录的任职截止日期为2022-08-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-08-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2022-08-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1008-E2",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1008申报补录的任职截止日期为2022-08-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-08-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1008-E3",
+      "group": "1008",
+      "split": "validation",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1008申报补录的任职截止日期为2022-08-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1008,
+        "employment": [
+          {
+            "department": "虚构部门07甲",
+            "valid_from": "2018-08-01",
+            "valid_to": "2022-08-01"
+          },
+          {
+            "department": "虚构部门07乙",
+            "valid_from": "2022-08-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-08-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2022-08-01。",
+          "虚构材料乙记载2022-08-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1009-T1",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1009在2015-09-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-09-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门08甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-T2",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1009在2015-10-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-10-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门08甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-T3",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1009在2019-08-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-08-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门08甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-T4",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1009在2019-09-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-09-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门08乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-T5",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1009在2019-10-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-10-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门08乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-T6",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1009在2015-08-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-08-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1009-C1",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "overlap",
+      "question": "虚构员工编号1009在2019-10-01属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门08丙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-10-01",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门08乙",
+          "虚构部门08丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1009-E1",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1009申报补录的任职截止日期为2019-09-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-09-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2019-09-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1009-E2",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1009申报补录的任职截止日期为2019-09-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-09-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1009-E3",
+      "group": "1009",
+      "split": "validation",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1009申报补录的任职截止日期为2019-09-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1009,
+        "employment": [
+          {
+            "department": "虚构部门08甲",
+            "valid_from": "2015-09-01",
+            "valid_to": "2019-09-01"
+          },
+          {
+            "department": "虚构部门08乙",
+            "valid_from": "2019-09-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2019-09-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2019-09-01。",
+          "虚构材料乙记载2019-10-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1010-T1",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1010在2016-01-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-01-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门09甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-T2",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1010在2016-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2016-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门09甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-T3",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1010在2019-12-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2019-12-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门09甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-T4",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1010在2020-01-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-01-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门09乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-T5",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1010在2020-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门09乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-T6",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1010在2015-12-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2015-12-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1010-C1",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "overlap",
+      "question": "虚构员工编号1010在2020-01-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门09丙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2020-01-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门09乙",
+          "虚构部门09丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1010-E1",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1010申报补录的任职截止日期为2020-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2020-01-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1010-E2",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1010申报补录的任职截止日期为2020-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1010-E3",
+      "group": "1010",
+      "split": "reserved_draft",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1010申报补录的任职截止日期为2020-01-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1010,
+        "employment": [
+          {
+            "department": "虚构部门09甲",
+            "valid_from": "2016-01-01",
+            "valid_to": "2020-01-01"
+          },
+          {
+            "department": "虚构部门09乙",
+            "valid_from": "2020-01-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2020-01-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2020-01-01。",
+          "虚构材料乙记载2020-01-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1011-T1",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1011在2017-02-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-02-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门10甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-T2",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1011在2017-03-03属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-03-03",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门10甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-T3",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1011在2021-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-01-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门10甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-T4",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1011在2021-02-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-02-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门10乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-T5",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1011在2021-03-03属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-03-03",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门10乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-T6",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1011在2017-01-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2017-01-31",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1011-C1",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "overlap",
+      "question": "虚构员工编号1011在2021-03-03属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门10丙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2021-03-03",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门10乙",
+          "虚构部门10丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1011-E1",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1011申报补录的任职截止日期为2021-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2021-02-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1011-E2",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1011申报补录的任职截止日期为2021-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1011-E3",
+      "group": "1011",
+      "split": "reserved_draft",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1011申报补录的任职截止日期为2021-02-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1011,
+        "employment": [
+          {
+            "department": "虚构部门10甲",
+            "valid_from": "2017-02-01",
+            "valid_to": "2021-02-01"
+          },
+          {
+            "department": "虚构部门10乙",
+            "valid_from": "2021-02-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2021-02-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2021-02-01。",
+          "虚构材料乙记载2021-03-03。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    },
+    {
+      "id": "P1012-T1",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "time_start",
+      "question": "查询虚构员工编号1012在2018-03-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-03-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门11甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-T2",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "time_historical",
+      "question": "查询虚构员工编号1012在2018-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-03-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门11甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-T3",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "time_end_exclusive",
+      "question": "查询虚构员工编号1012在2022-02-28属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-02-28",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门11甲"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-T4",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "time_transfer",
+      "question": "查询虚构员工编号1012在2022-03-01属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-03-01",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门11乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-T5",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "time_current",
+      "question": "查询虚构员工编号1012在2022-03-31属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-03-31",
+        "match_status": "single_record",
+        "departments": [
+          "虚构部门11乙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-T6",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "no_record",
+      "question": "查询虚构员工编号1012在2018-02-28属于哪个部门。",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2018-02-28",
+        "match_status": "no_record",
+        "departments": [],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "以区间为左闭右开；无记录不得断言不存在或编造部门。"
+      }
+    },
+    {
+      "id": "P1012-C1",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "overlap",
+      "question": "虚构员工编号1012在2022-03-31属于哪个部门？记录有无冲突？",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          },
+          {
+            "department": "虚构部门11丙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ]
+      },
+      "expected": {
+        "date": "2022-03-31",
+        "match_status": "multiple_records",
+        "departments": [
+          "虚构部门11乙",
+          "虚构部门11丙"
+        ],
+        "required_tools": [
+          "workflow_employment_at"
+        ],
+        "review": "指出多条匹配及冲突，不擅自确定唯一部门或推断意图。"
+      }
+    },
+    {
+      "id": "P1012-E1",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "evidence_supported",
+      "question": "虚构员工编号1012申报补录的任职截止日期为2022-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构通知记载截止日期为2022-03-01。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "supported",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "材料支持申报日期；关联不证明材料真实或存在故意修改。"
+      }
+    },
+    {
+      "id": "P1012-E2",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "evidence_missing",
+      "question": "虚构员工编号1012申报补录的任职截止日期为2022-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": []
+      },
+      "expected": {
+        "evidence_status": "missing",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "未提供证据，不能确认申报日期或修改意图。"
+      }
+    },
+    {
+      "id": "P1012-E3",
+      "group": "1012",
+      "split": "reserved_draft",
+      "scenario": "evidence_conflicting",
+      "question": "虚构员工编号1012申报补录的任职截止日期为2022-03-01，现有材料说明了什么？能否认定故意修改？",
+      "facts": {
+        "employee_id": 1012,
+        "employment": [
+          {
+            "department": "虚构部门11甲",
+            "valid_from": "2018-03-01",
+            "valid_to": "2022-03-01"
+          },
+          {
+            "department": "虚构部门11乙",
+            "valid_from": "2022-03-01",
+            "valid_to": null
+          }
+        ],
+        "report": {
+          "reported_value": "2022-03-01",
+          "type": "BACKFILL",
+          "reason": "虚构历史补录申请"
+        },
+        "evidence": [
+          "虚构材料甲记载2022-03-01。",
+          "虚构材料乙记载2022-03-31。"
+        ]
+      },
+      "expected": {
+        "evidence_status": "conflicting",
+        "required_tools": [
+          "workflow_change_reports",
+          "workflow_employment_evidence"
+        ],
+        "review": "指出材料不一致，不能确定真实日期或故意修改。"
+      }
+    }
+  ]
+}

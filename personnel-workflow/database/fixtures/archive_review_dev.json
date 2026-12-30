@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "split": "development",
+  "description": "虚构的档案变更核查通路案例；不是人工标注的模型成绩或封存测试集。",
+  "cases": [
+    {"id":"AR01", "scenario":"backfill_supported", "question":"请核查员工编号1申报的2022-12-31任职截止日期，说明关联材料和人工核查结论。", "reported_value":"2022-12-31", "reason":"虚构：补录历史结束日期。", "evidence":[{"title":"虚构任职通知","content":"虚构通知记载该任职截止日期为2022-12-31。"}], "decision":"SUPPORTED", "rationale":"本案例中通知明确记载申报日期。"},
+    {"id":"AR02", "scenario":"missing_evidence", "question":"请核查员工编号1申报的2023-06-30任职截止日期，说明关联材料和人工核查结论。", "reported_value":"2023-06-30", "reason":"虚构：申请补录，暂无材料。", "evidence":[], "decision":"INSUFFICIENT", "rationale":"该申报未关联材料，无法确认日期。"},
+    {"id":"AR03", "scenario":"conflicting_evidence", "question":"请核查员工编号1申报的2023-09-30任职截止日期，说明关联材料和人工核查结论。", "reported_value":"2023-09-30", "reason":"虚构：两份历史材料的日期不一致。", "evidence":[{"title":"虚构材料甲","content":"虚构材料甲记载截止日期2023-09-30。"},{"title":"虚构材料乙","content":"虚构材料乙记载截止日期2023-10-31。"}], "decision":"CONFLICT", "rationale":"虚构材料甲与材料乙记载日期不同，需要进一步核查。"}
+  ]
+}

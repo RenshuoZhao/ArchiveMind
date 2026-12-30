@@ -1,0 +1,177 @@
+services:
+  mysql:
+    image: mysql:8.3
+    container_name: archivemind-mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-archivemind_dev}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-personnel_workflow}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./personnel-workflow/database/schema-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./personnel-workflow/database/enterprise_demo_seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-archivemind_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    container_name: archivemind-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: archivemind-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-archivemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archivemind_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-archivemind_ledger}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-archivemind}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    container_name: archivemind-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+
+  java-backend:
+    build:
+      context: ./personnel-workflow
+      dockerfile: Dockerfile
+    container_name: archivemind-java
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      APP_PORT: 8081
+      DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-personnel_workflow}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-archivemind_dev}
+    ports:
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/api/system/schema >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mcp-http:
+    build:
+      context: ./agent-service-toolkit
+      dockerfile: docker/Dockerfile.service
+    container_name: archivemind-mcp-http
+    profiles: ["mcp"]
+    command: ["python", "src/archive_mcp_server.py", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8082"]
+    environment:
+      PERSONNEL_WORKFLOW_URL: http://java-backend:8081
+      ARCHIVE_WORKFLOW_ALLOWED_HOSTS: ${ARCHIVE_WORKFLOW_ALLOWED_HOSTS:-java-backend}
+      ARCHIVE_MCP_DELEGATION_SECRET: ${ARCHIVE_MCP_DELEGATION_SECRET:-}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      ARCHIVE_MCP_ALLOWED_HOSTS: "127.0.0.1:*,localhost:*,[::1]:*,mcp-http:*,mcp-http"
+      USE_FAKE_MODEL: "true"
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      java-backend:
+        condition: service_healthy
+
+  agent-service:
+    build:
+      context: ./agent-service-toolkit
+      dockerfile: docker/Dockerfile.service
+    container_name: archivemind-agent
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      PERSONNEL_WORKFLOW_URL: http://java-backend:8081
+      ARCHIVE_WORKFLOW_ALLOWED_HOSTS: ${ARCHIVE_WORKFLOW_ALLOWED_HOSTS:-java-backend}
+      ARCHIVE_WORKFLOW_TRANSPORT: ${ARCHIVE_WORKFLOW_TRANSPORT:-direct}
+      ARCHIVE_MCP_MODE: ${ARCHIVE_MCP_MODE:-stdio}
+      ARCHIVE_MCP_URL: ${ARCHIVE_MCP_URL:-http://mcp-http:8082/mcp}
+      ARCHIVE_MCP_DELEGATION_SECRET: ${ARCHIVE_MCP_DELEGATION_SECRET:-}
+      ARCHIVE_MCP_ALLOWED_HOSTS: "127.0.0.1:*,localhost:*,[::1]:*,mcp-http:*,mcp-http"
+      USE_FAKE_MODEL: ${USE_FAKE_MODEL:-false}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-openai-compatible}
+      COMPATIBLE_MODEL: ${COMPATIBLE_MODEL:-deepseek-chat}
+      COMPATIBLE_BASE_URL: ${COMPATIBLE_BASE_URL:-https://api.deepseek.com/v1}
+      COMPATIBLE_API_KEY: ${COMPATIBLE_API_KEY:-}
+      COMPATIBLE_FALLBACK_MODEL: ${COMPATIBLE_FALLBACK_MODEL:-}
+      COMPATIBLE_FALLBACK_BASE_URL: ${COMPATIBLE_FALLBACK_BASE_URL:-}
+      COMPATIBLE_FALLBACK_API_KEY: ${COMPATIBLE_FALLBACK_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      ENTERPRISE_POLICY_RETRIEVAL: ${ENTERPRISE_POLICY_RETRIEVAL:-bm25}
+      ENTERPRISE_POLICY_VECTOR_BACKEND: ${ENTERPRISE_POLICY_VECTOR_BACKEND:-sqlite}
+      ENTERPRISE_PGVECTOR_DSN: ${ENTERPRISE_PGVECTOR_DSN:-postgresql://${POSTGRES_USER:-archivemind}:${POSTGRES_PASSWORD:-archivemind_dev}@postgres:5432/${POSTGRES_DB:-archivemind_ledger}}
+      ENTERPRISE_PGVECTOR_DIM: ${ENTERPRISE_PGVECTOR_DIM:-512}
+      ENTERPRISE_PGVECTOR_HNSW_M: ${ENTERPRISE_PGVECTOR_HNSW_M:-16}
+      ENTERPRISE_PGVECTOR_HNSW_EF_CONSTRUCTION: ${ENTERPRISE_PGVECTOR_HNSW_EF_CONSTRUCTION:-64}
+      ENTERPRISE_PGVECTOR_HNSW_EF_SEARCH: ${ENTERPRISE_PGVECTOR_HNSW_EF_SEARCH:-64}
+      ENTERPRISE_PGVECTOR_ITERATIVE_SCAN: ${ENTERPRISE_PGVECTOR_ITERATIVE_SCAN:-relaxed_order}
+      ENTERPRISE_POLICY_EMBEDDER: ${ENTERPRISE_POLICY_EMBEDDER:-bailian}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      DASHSCOPE_EMBEDDING_MODEL: ${DASHSCOPE_EMBEDDING_MODEL:-text-embedding-v3}
+      DASHSCOPE_EMBEDDING_DIMENSIONS: ${DASHSCOPE_EMBEDDING_DIMENSIONS:-512}
+      ENTERPRISE_EMBEDDING_DIR: ${ENTERPRISE_EMBEDDING_DIR:-}
+      ENTERPRISE_POLICY_RERANK: ${ENTERPRISE_POLICY_RERANK:-none}
+      ENTERPRISE_RERANKER_DIR: ${ENTERPRISE_RERANKER_DIR:-}
+      ENTERPRISE_POLICY_PARENT_LIMIT: ${ENTERPRISE_POLICY_PARENT_LIMIT:-2}
+      ENTERPRISE_POLICY_TOP_K: ${ENTERPRISE_POLICY_TOP_K:-5}
+      ENTERPRISE_POLICY_DROP_HEADERS: ${ENTERPRISE_POLICY_DROP_HEADERS:-true}
+      ENTERPRISE_AGENTIC_RAG: ${ENTERPRISE_AGENTIC_RAG:-off}
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_TYPE: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-archivemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archivemind_dev}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-archivemind_ledger}
+      ENTERPRISE_LEDGER_DSN: postgresql://${POSTGRES_USER:-archivemind}:${POSTGRES_PASSWORD:-archivemind_dev}@postgres:5432/${POSTGRES_DB:-archivemind_ledger}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    volumes:
+      - agent_data:/app/.local
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      java-backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
+  postgres_data:
+  agent_data:

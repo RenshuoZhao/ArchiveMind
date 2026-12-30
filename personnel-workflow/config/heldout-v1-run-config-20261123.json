@@ -1,0 +1,110 @@
+{
+ "schema": "eval.run_config/v1",
+ "batch_id": "scope-20261123-heldout-v1",
+ "created_at": "2026-11-23T15:38:00+08:00",
+ "status": "pending_owner_approval",
+ "code": {
+  "repo_commit": "b304a6bf0ba21d7dad033bcaabd57e686eced913",
+  "source_sha256": {
+   "src/service/service.py": "080df1f09186de06cc2bbae26144d5e0d005ed599c867b03db1f53160eb85edd",
+   "src/agents/archive_assistant.py": "81d3db3d4559a90612a2dd0eaa3889f9a4d0bb6cec8e61ff0d7483114c331d0e",
+   "src/agents/workflow_tools.py": "aeff452a3644788da8f82ec20959e7692767c03d7597c437dc1d476734ce0f2d",
+   "src/agents/correction_answer.py": "2a3fb2f691a091572a4205b6d52e03d1cc69cfb758e2a7785109bdbe3afa0355",
+   "src/agents/mixed_correction_answer.py": "e9b02e812ebf1b71ea3049b5958771ece4d35e21f1000e620f852b8b54b9b78e",
+   "scripts/run_case_pair.py": "ab05a88d9e3c77d2d949f33db260caf42cbdbd45fc0d85a4110f19703ff61b1c"
+  }
+ },
+ "model": {
+  "provider": "openai-compatible",
+  "base_url": "https://api.deepseek.com",
+  "model_id": "deepseek-chat",
+  "billed_as": "deepseek-flash",
+  "billed_version": "DeepSeek-V4.1-Flash-1017",
+  "credential_present": false,
+  "note": "远端实际版本未独立核验；这里锁定配置值与价表版本，不声称读到服务端版本字符串。",
+  "credential_note": "当前两个会话均未检测到 COMPATIBLE_API_KEY；运行前由所有者注入环境变量，凭据不写入配置或仓库。"
+ },
+ "prompt": {
+  "id": "archive_query",
+  "version": "2.6.9",
+  "file": "agent-service-toolkit-main/agent-service-toolkit-main/src/enterprise_agents/prompts/archive_query.json",
+  "sha256": "224eb49237ff1136bd9b0ca4ec8c9c76d53134c76eaab2f518cfa90761082a6a"
+ },
+ "tools": {
+  "transport": "direct",
+  "mcp_bridge_used": false,
+  "whitelist_source": "agent-service-toolkit-main/agent-service-toolkit-main/src/agents/workflow_tools.py",
+  "error_envelope": "http_status + code + message；成功体 {status:ok,data:…}",
+  "capture_policy": "personnel-workflow/security-prototype/capture-policy-heldout-v1-20261123.json",
+  "capture_policy_sha256": "ed62f1ffa8dd5883f6be4fa834cb7dedf14d888a276eeca00d8d6cc1315c0b15",
+  "capture_root": "D:/personnel-eval-capture/scope-20261123-heldout-v1",
+  "retention_days": 7,
+  "pii_mode": "strict",
+  "text_mode": "scrub",
+  "endpoints_in_policy": 21,
+  "item_read_paths_covered": 90,
+  "capture_root_source": "所有者指定：仓库外 D:/personnel-eval-capture（当前 EVAL_CAPTURE_ROOT 同值）"
+ },
+ "items": {
+  "set_version": "HO-SET-v1",
+  "item_set_sha256": "5f3f48a7198cb8a72affb742e37065c7a9664dc55d1683572befc7478fd2a188",
+  "question_pack": "work/heldout-run-20261123/questions.json",
+  "question_pack_sha256": "f8b2c5b4a8a76a9d4afff5b496c96f22001da57d86f1b7723249186c193e9b47",
+  "question_pack_fields": [
+   "id",
+   "question",
+   "actor"
+  ],
+  "answers_in_runtime_path": false,
+  "lock_released": false
+ },
+ "sampling": {
+  "repeat": 1,
+  "expected_answers": 48,
+  "main": 40,
+  "stress": 8,
+  "separate_statistics": true,
+  "combined_accuracy_forbidden": true,
+  "retry_forbidden": true,
+  "resume_forbidden": true,
+  "cherry_pick_forbidden": true
+ },
+ "budget": {
+  "currency": "USD",
+  "max_cost_usd": 0.15,
+  "pricing_file": "personnel-workflow/security-prototype/eval-pricing-20261122.json",
+  "pricing_sha256": "122539ea255e1445429f569432a1d56de59b09bbedafa5554f319f7f65bc6766",
+  "model_for_pricing": "deepseek-chat",
+  "stop_rule": "样本间检查累计价表费用，超上限即停；单条最大超出约一条样本费用。"
+ },
+ "stop_conditions": [
+  "题集 set_sha256 不符",
+  "问题包 sha256 不符或出现答案字段",
+  "捕获策略哈希不符或端点未覆盖",
+  "HTTP 非 200",
+  "回答为空",
+  "usage 缺失",
+  "响应缺 http_status/body",
+  "夹具缺失或 fixture 装载失败",
+  "预算超过上限"
+ ],
+ "deliverables_after_run": [
+  "48 条回答（main/stress 分列）",
+  "调用与响应留存",
+  "用量与费用",
+  "完整性核对报告"
+ ],
+ "not_do": [
+  "模型调试",
+  "挑题或重跑",
+  "评审",
+  "准确率",
+  "解锁答案依据",
+  "合并旧批次"
+ ],
+ "runtime_env": {
+  "ENTERPRISE_CONTEXT_WINDOW": 65536,
+  "ARCHIVE_WORKFLOW_TRANSPORT": "direct",
+  "note": "沿用既往正式运行（docs/144/145/146/153）口径；默认 16384 会在守卫处拒绝含 24 个工具 schema 的系统提示。仅运行环境变量，不改题集/规则/题面包/夹具/策略哈希。"
+ }
+}

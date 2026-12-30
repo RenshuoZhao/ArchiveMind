@@ -1,0 +1,15 @@
+{
+  "_schema": "文件名 -> {origin_url, publisher, license, retrieved_at}。复制到 <knowledge>/origin.json 后逐份填写；license 未核对时保留 unverified，构建产物会把它标成未登记。",
+  "示例_法规名称.pdf": {
+    "origin_url": null,
+    "publisher": null,
+    "license": "unverified",
+    "retrieved_at": null
+  },
+  "示例_制度名称.md": {
+    "origin_url": null,
+    "publisher": null,
+    "license": "unverified",
+    "retrieved_at": null
+  }
+}
