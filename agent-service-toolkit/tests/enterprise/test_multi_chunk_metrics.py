@@ -3,8 +3,11 @@ from pathlib import Path
 
 import pytest
 
-EVAL = Path(__file__).resolve().parents[4] / 'personnel-workflow/eval/multi-chunk-retrieval-20261128'
-_spec = importlib.util.spec_from_file_location('mc_metrics', EVAL / 'metrics.py')
+EVAL = Path(__file__).resolve().parents[3] / 'personnel-workflow/eval/multi-chunk-retrieval-20261128'
+_METRICS_PATH = EVAL / 'metrics.py'
+if not _METRICS_PATH.is_file():
+    pytest.skip("Optional private multi-chunk eval script not present in public checkout", allow_module_level=True)
+_spec = importlib.util.spec_from_file_location('mc_metrics', _METRICS_PATH)
 metrics = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(metrics)
 

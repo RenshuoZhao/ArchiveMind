@@ -5,8 +5,10 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location('release_candidate', Path(__file__).resolve().parents[4] /
-                                            'personnel-workflow/scripts/prepare_release_candidate.py')
+_RELEASE_SCRIPT = Path(__file__).resolve().parents[3] / 'personnel-workflow/scripts/prepare_release_candidate.py'
+if not _RELEASE_SCRIPT.is_file():
+    pytest.skip("Optional private release candidate script not present in public checkout", allow_module_level=True)
+spec = importlib.util.spec_from_file_location('release_candidate', _RELEASE_SCRIPT)
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 
